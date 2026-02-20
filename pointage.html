@@ -18,339 +18,91 @@
       --success: #16A34A;
       --danger: #DC2626;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--navy); min-height: 100vh; padding: 0 0 40px 0; }
 
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: var(--navy);
-      min-height: 100vh;
-      padding: 0 0 40px 0;
-    }
-
-    /* HEADER */
     header {
-      background: var(--yellow);
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 5px solid var(--orange);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      background: var(--yellow); padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 5px solid var(--orange); position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 10px rgba(0,0,0,0.3);
     }
     header .icon { font-size: 2rem; }
-    header h1 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      line-height: 1.2;
-    }
+    header h1 { font-size: 1.2rem; font-weight: 900; color: var(--navy); text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
     header h1 span { display: block; font-size: 0.75rem; font-weight: 600; color: #555; text-transform: none; }
-    .header-badge {
-      margin-left: auto;
-      background: var(--navy);
-      color: var(--yellow);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .header-badge { margin-left: auto; background: var(--navy); color: var(--yellow); border-radius: 20px; padding: 6px 14px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 
-    /* MAIN CONTAINER */
     .container { max-width: 680px; margin: 0 auto; padding: 20px 14px; }
 
-    /* MONTH SELECTOR */
     .month-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--navy);
-      border: 2px solid var(--yellow);
-      border-radius: 12px;
-      padding: 10px 16px;
-      margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--navy); border: 2px solid var(--yellow); border-radius: 12px; padding: 10px 16px; margin-bottom: 20px;
     }
     .month-bar label { color: var(--yellow); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-    .month-bar input[type="month"] {
-      background: transparent;
-      border: none;
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-    }
+    .month-bar input[type="month"] { background: transparent; border: none; color: var(--white); font-size: 1rem; font-weight: 700; cursor: pointer; outline: none; }
     .month-bar input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+    .month-nav { display: flex; gap: 6px; align-items: center; }
+    .btn-nav { background: var(--yellow); border: none; border-radius: 6px; color: var(--navy); font-weight: 900; font-size: 1rem; padding: 4px 10px; cursor: pointer; }
+    .btn-nav:hover { background: #e0b000; }
 
-    /* STATS BAND */
-    .stats-band {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      background: #243459;
-      border-radius: 10px;
-      padding: 12px 10px;
-      text-align: center;
-      border-top: 3px solid var(--orange);
-    }
+    .stats-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stat-card { background: #243459; border-radius: 10px; padding: 12px 10px; text-align: center; border-top: 3px solid var(--orange); }
     .stat-card .val { font-size: 1.5rem; font-weight: 900; color: var(--yellow); }
     .stat-card .lbl { font-size: 0.68rem; color: #9DAFCC; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
-    /* ADD ENTRY FORM */
-    .form-card {
-      background: var(--white);
-      border-radius: 14px;
-      border: 3px solid var(--yellow);
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-    .form-card h2 {
-      color: var(--navy);
-      font-size: 1rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .form-card h2::before {
-      content: '';
-      display: inline-block;
-      width: 6px; height: 22px;
-      background: var(--orange);
-      border-radius: 3px;
-    }
+    .form-card { background: var(--white); border-radius: 14px; border: 3px solid var(--yellow); padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .form-card h2 { color: var(--navy); font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .form-card h2::before { content: ''; display: inline-block; width: 6px; height: 22px; background: var(--orange); border-radius: 3px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--gray);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .form-group label { font-size: 0.75rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 2px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem;
+      color: var(--navy); background: var(--light-gray); transition: border-color 0.2s; font-family: inherit;
     }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      color: var(--navy);
-      background: var(--light-gray);
-      transition: border-color 0.2s;
-      font-family: inherit;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--orange);
-      background: #fff;
-    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--orange); background: #fff; }
     .form-group textarea { resize: vertical; min-height: 70px; }
 
-    .btn-add {
-      width: 100%;
-      margin-top: 14px;
-      padding: 13px;
-      background: var(--orange);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
+    .btn-add { width: 100%; margin-top: 14px; padding: 13px; background: var(--orange); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
     .btn-add:hover { background: #c9621a; transform: translateY(-1px); }
     .btn-add:active { transform: translateY(0); }
 
-    /* ENTRIES LIST */
-    .entries-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .entries-header h2 {
-      color: var(--yellow);
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .btn-pdf {
-      background: var(--yellow);
-      color: var(--navy);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
-    }
+    .entries-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .entries-header h2 { color: var(--yellow); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-pdf { background: var(--yellow); color: var(--navy); border: none; border-radius: 8px; padding: 8px 16px; font-size: 0.8rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-pdf:hover { background: #e0b000; }
 
-    /* Day entries */
-    .entry-card {
-      background: var(--white);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      border-left: 5px solid var(--orange);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      overflow: hidden;
-    }
-    .entry-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: #f8f9fc;
-      border-bottom: 1px solid #eee;
-    }
-    .entry-date {
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 0.9rem;
-      text-transform: capitalize;
-    }
-    .entry-total {
-      background: var(--navy);
-      color: var(--yellow);
-      border-radius: 20px;
-      padding: 3px 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-    .entry-body {
-      display: flex;
-      gap: 0;
-      padding: 10px 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .entry-time-block {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: var(--gray);
-      margin-right: 16px;
-    }
+    .entry-card { background: var(--white); border-radius: 12px; margin-bottom: 10px; border-left: 5px solid var(--orange); box-shadow: 0 2px 8px rgba(0,0,0,0.15); overflow: hidden; }
+    .entry-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #f8f9fc; border-bottom: 1px solid #eee; }
+    .entry-date { font-weight: 800; color: var(--navy); font-size: 0.9rem; text-transform: capitalize; }
+    .entry-total { background: var(--navy); color: var(--yellow); border-radius: 20px; padding: 3px 12px; font-size: 0.8rem; font-weight: 800; }
+    .entry-body { display: flex; gap: 0; padding: 10px 14px; flex-wrap: wrap; align-items: center; }
+    .entry-time-block { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--gray); margin-right: 16px; }
     .entry-time-block strong { color: var(--navy); font-size: 0.95rem; }
     .time-icon { font-size: 1rem; }
-    .entry-obs {
-      width: 100%;
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: #555;
-      background: #fff8e1;
-      border-radius: 6px;
-      padding: 5px 10px;
-      border-left: 3px solid var(--yellow);
-      font-style: italic;
-    }
-    .entry-actions {
-      display: flex;
-      gap: 6px;
-      margin-left: auto;
-    }
-    .btn-del {
-      background: none;
-      border: 1px solid #f0c0c0;
-      border-radius: 6px;
-      color: var(--danger);
-      cursor: pointer;
-      padding: 3px 8px;
-      font-size: 0.8rem;
-      transition: background 0.2s;
-    }
+    .entry-obs { width: 100%; margin-top: 6px; font-size: 0.8rem; color: #555; background: #fff8e1; border-radius: 6px; padding: 5px 10px; border-left: 3px solid var(--yellow); font-style: italic; }
+    .entry-actions { display: flex; gap: 6px; margin-left: auto; }
+    .btn-del { background: none; border: 1px solid #f0c0c0; border-radius: 6px; color: var(--danger); cursor: pointer; padding: 3px 8px; font-size: 0.8rem; transition: background 0.2s; }
     .btn-del:hover { background: #fff0f0; }
 
-    /* EMPTY STATE */
-    .empty-state {
-      text-align: center;
-      padding: 30px 20px;
-      color: #9DAFCC;
-    }
+    .empty-state { text-align: center; padding: 30px 20px; color: #9DAFCC; }
     .empty-state .empty-icon { font-size: 3rem; margin-bottom: 10px; }
     .empty-state p { font-size: 0.9rem; }
 
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--success);
-      color: white;
-      padding: 10px 24px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      opacity: 0;
-      transition: opacity 0.3s;
-      z-index: 999;
-      pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--success); color: white; padding: 10px 24px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; z-index: 999; pointer-events: none; }
     .toast.show { opacity: 1; }
 
-    /* RESPONSIVE */
     @media (max-width: 480px) {
       .form-grid { grid-template-columns: 1fr; }
       .stats-band { grid-template-columns: repeat(3, 1fr); }
       .stat-card .val { font-size: 1.2rem; }
     }
 
-    /* WEEK SEPARATOR */
-    .week-sep {
-      text-align: center;
-      color: #9DAFCC;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin: 6px 0 10px;
-      position: relative;
-    }
-    .week-sep::before, .week-sep::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 30%;
-      height: 1px;
-      background: #2d4070;
-    }
+    .week-sep { text-align: center; color: #9DAFCC; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin: 6px 0 10px; position: relative; }
+    .week-sep::before, .week-sep::after { content: ''; position: absolute; top: 50%; width: 30%; height: 1px; background: #2d4070; }
     .week-sep::before { left: 0; }
     .week-sep::after { right: 0; }
 
-    /* PRINT STYLES */
     @media print {
       body { background: white; }
       header, .form-card, .month-bar, .btn-pdf, .btn-del, .stats-band { display: none; }
@@ -361,22 +113,24 @@
 <body>
 
 <header>
-  <div class="icon">🏗️</div>
-  <h1>Relevé d'Heures
-    <span>Suivi journalier – Lun / Ven</span>
+  <div class="icon">&#127959;&#65039;</div>
+  <h1>Releve d'Heures
+    <span>Suivi journalier &#8211; Lun / Ven</span>
   </h1>
   <div class="header-badge" id="header-date">...</div>
 </header>
 
 <div class="container">
 
-  <!-- Sélecteur de mois -->
   <div class="month-bar">
-    <label>📅 Mois</label>
-    <input type="month" id="monthPicker" />
+    <label>&#128197; Mois</label>
+    <div class="month-nav">
+      <button class="btn-nav" onclick="changeMonth(-1)" title="Mois precedent">&#8249;</button>
+      <input type="month" id="monthPicker" />
+      <button class="btn-nav" onclick="changeMonth(1)" title="Mois suivant">&#8250;</button>
+    </div>
   </div>
 
-  <!-- Stats -->
   <div class="stats-band">
     <div class="stat-card">
       <div class="val" id="stat-jours">0</div>
@@ -384,7 +138,7 @@
     </div>
     <div class="stat-card">
       <div class="val" id="stat-heures">0h00</div>
-      <div class="lbl">Total<br>travaillé</div>
+      <div class="lbl">Total<br>travaille</div>
     </div>
     <div class="stat-card">
       <div class="val" id="stat-moy">0h00</div>
@@ -392,38 +146,36 @@
     </div>
   </div>
 
-  <!-- Formulaire de saisie -->
   <div class="form-card">
     <h2>Nouvelle saisie</h2>
     <div class="form-grid">
       <div class="form-group">
-        <label>📅 Date</label>
+        <label>&#128197; Date</label>
         <input type="date" id="inp-date" />
       </div>
       <div class="form-group">
-        <label>🟢 Heure début</label>
+        <label>&#9989; Heure debut</label>
         <input type="time" id="inp-debut" value="08:00" />
       </div>
       <div class="form-group">
-        <label>🔴 Heure fin</label>
+        <label>&#128308; Heure fin</label>
         <input type="time" id="inp-fin" value="16:30" />
       </div>
       <div class="form-group">
-        <label>☕ Pause (min)</label>
+        <label>&#9749; Pause (min)</label>
         <input type="number" id="inp-pause" value="60" min="0" max="480" step="5" />
       </div>
       <div class="form-group full">
-        <label>📝 Observation</label>
-        <textarea id="inp-obs" placeholder="Ex: Réunion d'équipe, visite chantier, déplacement..."></textarea>
+        <label>&#128221; Observation</label>
+        <textarea id="inp-obs" placeholder="Ex: Reunion equipe, visite chantier, deplacement..."></textarea>
       </div>
     </div>
-    <button class="btn-add" onclick="addEntry()">＋ Enregistrer la journée</button>
+    <button class="btn-add" onclick="addEntry()">+ Enregistrer la journee</button>
   </div>
 
-  <!-- Liste des entrées -->
   <div class="entries-header">
-    <h2>📋 Historique du mois</h2>
-    <button class="btn-pdf" onclick="exportPDF()">🖨️ Export PDF</button>
+    <h2>&#128203; Historique du mois</h2>
+    <button class="btn-pdf" onclick="exportPDF()">&#128424;&#65039; Export PDF</button>
   </div>
 
   <div id="entries-list"></div>
@@ -433,31 +185,30 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ─── Helpers ────────────────────────────────────────
-  const $ = id => document.getElementById(id);
-  const pad = n => String(n).padStart(2, '0');
-  const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-  const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  var $ = function(id) { return document.getElementById(id); };
+  var pad = function(n) { return String(n).padStart(2, '0'); };
+  var DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  var MONTHS_FR = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  var MONTHS_FULL = ['Janvier','F\u00e9vrier','Mars','Avril','Mai','Juin','Juillet','Ao\u00fbt','Septembre','Octobre','Novembre','D\u00e9cembre'];
 
   function toMin(t) {
-    const [h, m] = t.split(':').map(Number);
-    return h * 60 + m;
+    var parts = t.split(':');
+    return parseInt(parts[0]) * 60 + parseInt(parts[1]);
   }
 
   function minToHHMM(min) {
-    const h = Math.floor(min / 60);
-    const m = min % 60;
+    var h = Math.floor(min / 60);
+    var m = min % 60;
     return h + 'h' + pad(m);
   }
 
   function storageKey(ym) { return 'releve_' + ym; }
 
-  function getCurrentYM() {
-    return $('monthPicker').value;
-  }
+  function getCurrentYM() { return $('monthPicker').value; }
 
   function loadEntries(ym) {
-    return JSON.parse(localStorage.getItem(storageKey(ym)) || '[]');
+    var data = localStorage.getItem(storageKey(ym));
+    return data ? JSON.parse(data) : [];
   }
 
   function saveEntries(ym, entries) {
@@ -465,207 +216,204 @@
   }
 
   function showToast(msg, color) {
-    const t = $('toast');
+    var t = $('toast');
     t.textContent = msg;
-    t.style.background = color || 'var(--success)';
+    t.style.background = color || '#16A34A';
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
+    setTimeout(function() { t.classList.remove('show'); }, 2500);
   }
 
-  // ─── Init ─────────────────────────────────────────
+  function changeMonth(delta) {
+    var ym = getCurrentYM();
+    if (!ym) return;
+    var parts = ym.split('-');
+    var yr = parseInt(parts[0]);
+    var mo = parseInt(parts[1]) - 1;
+    var d = new Date(yr, mo + delta, 1);
+    var newYM = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+    $('monthPicker').value = newYM;
+    render();
+  }
+
   function initDate() {
-    const now = new Date();
-    const ym = now.getFullYear() + '-' + pad(now.getMonth() + 1);
-    const today = ym + '-' + pad(now.getDate());
+    var now = new Date();
+    var ym = now.getFullYear() + '-' + pad(now.getMonth() + 1);
+    var today = ym + '-' + pad(now.getDate());
     $('monthPicker').value = ym;
     $('inp-date').value = today;
-    $('header-date').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
+    $('header-date').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS_FULL[now.getMonth()];
   }
 
-  // ─── Add Entry ─────────────────────────────────────
   function addEntry() {
-    const date   = $('inp-date').value;
-    const debut  = $('inp-debut').value;
-    const fin    = $('inp-fin').value;
-    const pause  = parseInt($('inp-pause').value) || 0;
-    const obs    = $('inp-obs').value.trim();
+    var date  = $('inp-date').value;
+    var debut = $('inp-debut').value;
+    var fin   = $('inp-fin').value;
+    var pause = parseInt($('inp-pause').value) || 0;
+    var obs   = $('inp-obs').value.trim();
 
     if (!date || !debut || !fin) {
-      showToast('⚠️ Date, heure début et fin obligatoires', '#E87722');
+      showToast('Attention : Date, heure debut et fin obligatoires', '#E87722');
       return;
     }
 
-    const d = new Date(date);
-    const dow = d.getDay();
+    var dateParts = date.split('-');
+    var d = new Date(parseInt(dateParts[0]), parseInt(dateParts[1]) - 1, parseInt(dateParts[2]));
+    var dow = d.getDay();
     if (dow === 0 || dow === 6) {
-      showToast('⚠️ Saisie week-end non autorisée', '#E87722');
+      showToast('Attention : Saisie week-end non autorisee', '#E87722');
       return;
     }
 
-    const ym = date.substring(0, 7);
-    const entries = loadEntries(ym);
+    var ym = date.substring(0, 7);
+    var entries = loadEntries(ym);
 
-    // Doublon ?
-    if (entries.find(e => e.date === date)) {
-      showToast('⚠️ Entrée déjà existante pour ce jour', '#E87722');
+    if (entries.find(function(e) { return e.date === date; })) {
+      showToast('Attention : Entree deja existante pour ce jour', '#E87722');
       return;
     }
 
-    const dureeMin = toMin(fin) - toMin(debut) - pause;
+    var dureeMin = toMin(fin) - toMin(debut) - pause;
     if (dureeMin <= 0) {
-      showToast('⚠️ Durée travaillée invalide', '#E87722');
+      showToast('Attention : Duree travaillee invalide', '#E87722');
       return;
     }
 
-    entries.push({ date, debut, fin, pause, obs, duree: dureeMin });
-    entries.sort((a, b) => a.date.localeCompare(b.date));
+    entries.push({ date: date, debut: debut, fin: fin, pause: pause, obs: obs, duree: dureeMin });
+    entries.sort(function(a, b) { return a.date.localeCompare(b.date); });
     saveEntries(ym, entries);
     $('monthPicker').value = ym;
     $('inp-obs').value = '';
-    showToast('✅ Journée enregistrée !');
+    showToast('Journee enregistree avec succes !');
     render();
   }
 
-  // ─── Delete Entry ──────────────────────────────────
   function deleteEntry(date) {
-    if (!confirm('Supprimer la journée du ' + formatDate(date) + ' ?')) return;
-    const ym = date.substring(0, 7);
-    let entries = loadEntries(ym);
-    entries = entries.filter(e => e.date !== date);
+    if (!confirm('Supprimer la journee du ' + formatDate(date) + ' ?')) return;
+    var ym = date.substring(0, 7);
+    var entries = loadEntries(ym).filter(function(e) { return e.date !== date; });
     saveEntries(ym, entries);
-    showToast('🗑️ Journée supprimée', '#E87722');
+    showToast('Journee supprimee', '#E87722');
     render();
   }
 
-  // ─── Format Date ───────────────────────────────────
   function formatDate(dateStr) {
-    const d = new Date(dateStr + 'T00:00:00');
+    var parts = dateStr.split('-');
+    var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
     return DAYS[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
   }
 
-  // ─── Render ────────────────────────────────────────
-  function render() {
-    const ym = getCurrentYM();
-    const entries = loadEntries(ym);
-    const list = $('entries-list');
+  function getWeekNum(d) {
+    var jan1 = new Date(d.getFullYear(), 0, 1);
+    return Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+  }
 
-    // Stats
-    const totalMin = entries.reduce((s, e) => s + e.duree, 0);
-    const jours = entries.length;
+  function render() {
+    var ym = getCurrentYM();
+    var entries = loadEntries(ym);
+    var list = $('entries-list');
+
+    var totalMin = entries.reduce(function(s, e) { return s + e.duree; }, 0);
+    var jours = entries.length;
     $('stat-jours').textContent = jours;
     $('stat-heures').textContent = jours ? minToHHMM(totalMin) : '0h00';
-    $('stat-moy').textContent    = jours ? minToHHMM(Math.round(totalMin / jours)) : '0h00';
+    $('stat-moy').textContent = jours ? minToHHMM(Math.round(totalMin / jours)) : '0h00';
 
     if (!entries.length) {
-      list.innerHTML = \`<div class="empty-state">
-        <div class="empty-icon">📂</div>
-        <p>Aucune saisie pour ce mois.<br>Commencez par ajouter une journée ci-dessus.</p>
-      </div>\`;
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128194;</div><p>Aucune saisie pour ce mois.<br>Commencez par ajouter une journee ci-dessus.</p></div>';
       return;
     }
 
-    // Group by week
-    let html = '';
-    let lastWeek = null;
-    entries.forEach(e => {
-      const d = new Date(e.date + 'T00:00:00');
-      const week = getWeekNum(d);
+    var html = '';
+    var lastWeek = null;
+    entries.forEach(function(e) {
+      var parts = e.date.split('-');
+      var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      var week = getWeekNum(d);
       if (week !== lastWeek) {
-        html += \`<div class="week-sep">Semaine \${week}</div>\`;
+        html += '<div class="week-sep">Semaine ' + week + '</div>';
         lastWeek = week;
       }
-      html += \`
-        <div class="entry-card">
-          <div class="entry-header">
-            <span class="entry-date">\${formatDate(e.date)}</span>
-            <span class="entry-total">\${minToHHMM(e.duree)} travaillées</span>
-          </div>
-          <div class="entry-body">
-            <div class="entry-time-block">
-              <span class="time-icon">🟢</span><strong>\${e.debut}</strong>
-            </div>
-            <div class="entry-time-block">
-              <span class="time-icon">🔴</span><strong>\${e.fin}</strong>
-            </div>
-            <div class="entry-time-block">
-              <span class="time-icon">☕</span><strong>\${e.pause} min</strong>
-            </div>
-            <div class="entry-actions">
-              <button class="btn-del" onclick="deleteEntry('\${e.date}')">🗑️ Suppr.</button>
-            </div>
-            \${e.obs ? \`<div class="entry-obs">📝 \${e.obs}</div>\` : ''}
-          </div>
-        </div>\`;
+      var obsHtml = e.obs ? '<div class="entry-obs">&#128221; ' + e.obs + '</div>' : '';
+      html += '<div class="entry-card">' +
+        '<div class="entry-header">' +
+          '<span class="entry-date">' + formatDate(e.date) + '</span>' +
+          '<span class="entry-total">' + minToHHMM(e.duree) + ' travaillees</span>' +
+        '</div>' +
+        '<div class="entry-body">' +
+          '<div class="entry-time-block"><span class="time-icon">&#9989;</span><strong>' + e.debut + '</strong></div>' +
+          '<div class="entry-time-block"><span class="time-icon">&#128308;</span><strong>' + e.fin + '</strong></div>' +
+          '<div class="entry-time-block"><span class="time-icon">&#9749;</span><strong>' + e.pause + ' min</strong></div>' +
+          '<div class="entry-actions"><button class="btn-del" onclick="deleteEntry(\'' + e.date + '\')">Suppr.</button></div>' +
+          obsHtml +
+        '</div>' +
+      '</div>';
     });
     list.innerHTML = html;
   }
 
-  function getWeekNum(d) {
-    const jan1 = new Date(d.getFullYear(), 0, 1);
-    return Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
-  }
-
-  // ─── Export PDF ────────────────────────────────────
   function exportPDF() {
-    const ym = getCurrentYM();
-    const entries = loadEntries(ym);
+    var ym = getCurrentYM();
+    var entries = loadEntries(ym);
     if (!entries.length) {
-      showToast('⚠️ Aucune donnée à exporter', '#E87722');
+      showToast('Aucune donnee a exporter', '#E87722');
       return;
     }
 
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var jsPDFLib = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFLib) {
+      showToast('Erreur : librairie PDF non chargee. Verifiez votre connexion.', '#DC2626');
+      return;
+    }
 
-    // Header band
+    var doc = new jsPDFLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
     doc.setFillColor(245, 197, 24);
     doc.rect(0, 0, 210, 22, 'F');
     doc.setFillColor(232, 119, 34);
     doc.rect(0, 22, 210, 4, 'F');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(16);
+    doc.setFontSize(15);
     doc.setTextColor(26, 42, 74);
-    doc.text('🏗️  RELEVÉ D'HEURES MENSUEL', 14, 14);
+    doc.text('RELEVE D\'HEURES MENSUEL', 14, 14);
 
-    const [yr, mo] = ym.split('-');
+    var ymParts = ym.split('-');
+    var yr = ymParts[0];
+    var mo = parseInt(ymParts[1]);
     doc.setFontSize(10);
     doc.setTextColor(80, 80, 80);
-    doc.text(MONTHS[parseInt(mo) - 1] + ' ' + yr + '   –   Sylvain Gorecki', 14, 32);
+    doc.text(MONTHS_FR[mo - 1] + ' ' + yr + '   -   Sylvain Gorecki', 14, 32);
 
-    // Stats band
     doc.setFillColor(26, 42, 74);
     doc.rect(0, 36, 210, 18, 'F');
     doc.setTextColor(245, 197, 24);
     doc.setFontSize(9);
-    const totalMin = entries.reduce((s, e) => s + e.duree, 0);
-    const jours = entries.length;
-    const moy = jours ? minToHHMM(Math.round(totalMin / jours)) : '—';
-    doc.text('Jours saisis : ' + jours, 14, 44);
-    doc.text('Total travaillé : ' + minToHHMM(totalMin), 80, 44);
-    doc.text('Moyenne / jour : ' + moy, 150, 44);
-    doc.text('Généré le : ' + new Date().toLocaleDateString('fr-FR'), 14, 51);
 
-    // Table
-    const rows = entries.map(e => [
-      formatDate(e.date),
-      e.debut,
-      e.fin,
-      e.pause + ' min',
-      minToHHMM(e.duree),
-      e.obs || '—'
-    ]);
+    var totalMin = entries.reduce(function(s, e) { return s + e.duree; }, 0);
+    var jours = entries.length;
+    var moy = jours ? minToHHMM(Math.round(totalMin / jours)) : '-';
+
+    doc.text('Jours saisis : ' + jours, 14, 44);
+    doc.text('Total travaille : ' + minToHHMM(totalMin), 80, 44);
+    doc.text('Moyenne / jour : ' + moy, 150, 44);
+    doc.text('Genere le : ' + new Date().toLocaleDateString('fr-FR'), 14, 51);
+
+    var rows = entries.map(function(e) {
+      return [
+        formatDate(e.date),
+        e.debut,
+        e.fin,
+        e.pause + ' min',
+        minToHHMM(e.duree),
+        e.obs ? e.obs.replace(/[^\x00-\x7F\u00C0-\u024F]/g, '') : '-'
+      ];
+    });
 
     doc.autoTable({
       startY: 60,
-      head: [['Date', 'Début', 'Fin', 'Pause', 'Durée', 'Observation']],
+      head: [['Date', 'Debut', 'Fin', 'Pause', 'Duree', 'Observation']],
       body: rows,
-      headStyles: {
-        fillColor: [26, 42, 74],
-        textColor: [245, 197, 24],
-        fontStyle: 'bold',
-        fontSize: 9,
-      },
+      headStyles: { fillColor: [26, 42, 74], textColor: [245, 197, 24], fontStyle: 'bold', fontSize: 9 },
       bodyStyles: { fontSize: 8.5, textColor: [30, 30, 30] },
       alternateRowStyles: { fillColor: [245, 245, 245] },
       columnStyles: {
@@ -677,28 +425,24 @@
         5: { cellWidth: 72 }
       },
       foot: [[
-        { content: 'TOTAL', colSpan: 4, styles: { fontStyle: 'bold', fillColor: [232, 119, 34], textColor: [255,255,255] } },
-        { content: minToHHMM(totalMin), styles: { fontStyle: 'bold', fillColor: [232, 119, 34], textColor: [255,255,255] } },
+        { content: 'TOTAL', colSpan: 4, styles: { fontStyle: 'bold', fillColor: [232, 119, 34], textColor: [255, 255, 255] } },
+        { content: minToHHMM(totalMin), styles: { fontStyle: 'bold', fillColor: [232, 119, 34], textColor: [255, 255, 255] } },
         { content: '', styles: { fillColor: [232, 119, 34] } }
       ]],
-      footStyles: { fontStyle: 'bold' },
       margin: { left: 10, right: 10 }
     });
 
-    // Footer
-    const pageH = doc.internal.pageSize.height;
+    var pageH = doc.internal.pageSize.height;
     doc.setFontSize(7);
     doc.setTextColor(150, 150, 150);
-    doc.text('Document généré automatiquement – Relevé d'heures Sylvain Gorecki', 10, pageH - 6);
+    doc.text('Document genere automatiquement - Releve heures Sylvain Gorecki', 10, pageH - 6);
 
     doc.save('releve-heures-' + ym + '.pdf');
-    showToast('📄 PDF exporté avec succès !');
+    showToast('PDF exporte avec succes !');
   }
 
-  // ─── Events ───────────────────────────────────────
   $('monthPicker').addEventListener('change', render);
 
-  // ─── Start ────────────────────────────────────────
   initDate();
   render();
 </script>
